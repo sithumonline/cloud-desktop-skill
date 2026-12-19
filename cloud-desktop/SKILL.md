@@ -68,13 +68,14 @@ Try these in order.
 
 ## Blender
 
+- Use this desktop for modelling, CAD, layout and preview renders. Do final and heavy renders on a computer with a graphics card.
 - With no graphics card, render with Cycles on the CPU and keep the viewport in Solid mode while modelling. Lower the samples and turn on denoising.
 - Render from the terminal so the desktop stays responsive:
   ```bash
   flatpak run org.blender.Blender -b scene.blend -o //render_ -F PNG -f 1   # one frame
   flatpak run org.blender.Blender -b scene.blend -o //frames/ -a             # whole animation
   ```
-- A scene that needs more than about 3 GB of RAM will be closed by earlyoom. Reduce resolution, texture sizes or subdivision levels, or render elsewhere.
+- A scene that needs more than about 3 GB of RAM will be closed by earlyoom. Reduce resolution, texture sizes or subdivision levels for previews, and do the final render on a GPU machine.
 
 ## FreeCAD and KiCad
 
@@ -107,7 +108,8 @@ Try these in order.
 - A frozen program: close it from Task Manager, or run `pkill -f blender` (use the program's name).
 - A program vanished while working: memory most likely ran out and earlyoom closed it. Reopen it and check for an autosave or recovery file.
 - Disk full: `du -sh ~/* ~/.cache ~/.var/app/* 2>/dev/null | sort -h | tail`. Flatpak apps keep their caches under `~/.var/app`.
-- Login page: enter the email the admin added and type the code Cloudflare sends (check Spam). A login lasts 30 days. "Not authorized" or "restricted to members of the account" means the admin must change access. The user can't fix it.
+- Login page: it shows one Email box and a "Send login code" button. Enter the email the admin added and type the code Cloudflare sends (check Spam). A login lasts 30 days.
+- A "Cloudflare" button instead of an Email box means an old page. Close every tab of the desktop link and open it again in a new private (incognito) window. "Not authorized" or "restricted to members of the account" means the admin must change access. The user can't fix it.
 
 ## Ask the admin for
 
