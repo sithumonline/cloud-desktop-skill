@@ -1,6 +1,6 @@
 ---
 name: cloud-desktop
-description: Help someone use a shared Ubuntu cloud desktop that they open in a web browser (XFCE through noVNC, no sudo, no GPU). Use when they ask how to install or run software there, move files in or out, use Blender, FreeCAD, KiCad, ArtCraft, LibreOffice, Chrome, Claude Code or Codex on it, find a Linux replacement for a Windows program, fix a frozen, black or disconnected desktop, or run low on disk or memory.
+description: Help someone use a shared Ubuntu cloud desktop that they open in a web browser (XFCE through noVNC, no sudo, no GPU). Use when they ask how to install or run software there, move files in or out, use Blender, Baku (ba), FreeCAD, KiCad, ArtCraft, LibreOffice, Chrome, Claude Code or Codex on it, find a Linux replacement for a Windows program, fix a frozen, black or disconnected desktop, or run low on disk or memory.
 ---
 
 # Cloud desktop
@@ -25,6 +25,7 @@ Check live numbers with `nproc`, `free -h` and `df -h ~` rather than trusting th
 | Google Chrome (default browser, also opens PDFs) | `google-chrome` |
 | LibreOffice Writer, Calc, Impress | `libreoffice --calc` |
 | Blender | `flatpak run org.blender.Blender` |
+| Baku (lets Claude Code or Codex drive Blender) | `ba` |
 | FreeCAD | `flatpak run org.freecad.FreeCAD` |
 | KiCad | `flatpak run org.kicad.KiCad` |
 | ArtCraft (AI images and video) | `artcraft` |
@@ -76,6 +77,16 @@ Try these in order.
   flatpak run org.blender.Blender -b scene.blend -o //frames/ -a             # whole animation
   ```
 - A scene that needs more than about 3 GB of RAM will be closed by earlyoom. Reduce resolution, texture sizes or subdivision levels for previews, and do the final render on a GPU machine.
+
+## Baku
+
+Baku runs Blender 5.3 in the background so Claude Code or Codex can build, edit and render scenes through the `ba` command. Its own `baku` skill is installed next to this one. Files it saves open in the Blender app, which is also 5.3.
+
+- This machine has no GPU, so Baku runs CPU-only. Render with `{"engine":"CYCLES"}` and keep previews small. A 640x360 test frame took about 7 seconds.
+- Workbench and EEVEE renders, `preset:"workbench"` contact sheets and `BAKU_GPU=1` fail here. When the baku skill suggests them, use a small Cycles render instead.
+- `ba session.reset` gives an empty scene with no camera or light. Add a light, and pass `view` or add a camera before rendering, or the image comes out black.
+- Each open session keeps a Blender process of about 300 MB. Run `ba --session NAME session.shutdown` when finished.
+- Don't run `ba update`. Baku is shared in `/opt/baku` and the admin updates it.
 
 ## FreeCAD and KiCad
 
