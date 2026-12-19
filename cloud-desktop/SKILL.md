@@ -1,6 +1,6 @@
 ---
 name: cloud-desktop
-description: Help someone use a shared Ubuntu cloud desktop that they open in a web browser (XFCE through noVNC, no sudo, no GPU). Use when they ask how to install or run software there, move files in or out, use Blender, FreeCAD, KiCad, LibreOffice, Chrome, Claude Code or Codex on it, find a Linux replacement for a Windows program, fix a frozen, black or disconnected desktop, or run low on disk or memory.
+description: Help someone use a shared Ubuntu cloud desktop that they open in a web browser (XFCE through noVNC, no sudo, no GPU). Use when they ask how to install or run software there, move files in or out, use Blender, FreeCAD, KiCad, ArtCraft, LibreOffice, Chrome, Claude Code or Codex on it, find a Linux replacement for a Windows program, fix a frozen, black or disconnected desktop, or run low on disk or memory.
 ---
 
 # Cloud desktop
@@ -27,6 +27,7 @@ Check live numbers with `nproc`, `free -h` and `df -h ~` rather than trusting th
 | Blender | `flatpak run org.blender.Blender` |
 | FreeCAD | `flatpak run org.freecad.FreeCAD` |
 | KiCad | `flatpak run org.kicad.KiCad` |
+| ArtCraft (AI images and video) | `artcraft` |
 | Claude Code | `claude` |
 | Codex CLI | `codex` |
 | T3 Code | Start menu > T3 Code |
@@ -86,6 +87,12 @@ Try these in order.
   $K pcb export drill -o gerbers/ board.kicad_pcb
   ```
   `$K pcb export --help` lists STEP, PDF, position files and the rest.
+
+## ArtCraft
+
+- ArtCraft sends prompts to AI models in ArtCraft's cloud, so it works without a graphics card. Each person signs up with their own ArtCraft account on first launch. Any credits or payment belong to that account.
+- It uses close to 1 GB of RAM while open. Close Blender or other heavy apps first, and close ArtCraft when done.
+- Save results to the home folder and move them out like any other file.
 
 ## Claude Code and Codex
 
